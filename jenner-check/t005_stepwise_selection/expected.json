@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-12T15:26:52.648261Z",
+  "_captured_run_id": "r_946f5c2beadf4627be14be7cfe7b1670",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.BREASTCANCER has 100 observations and 32 variables.",
+    "NOTE: The data set WORK.BREAST_CANCER2 has 100 observations and 32 variables.",
+    "NOTE: PROCEDURE LOGISTIC used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

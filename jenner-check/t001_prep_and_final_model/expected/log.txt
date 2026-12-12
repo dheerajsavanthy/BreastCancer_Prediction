@@ -1,0 +1,83 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Environment setup: inline sample rows (every 5th observation of breastcancer.csv) in place of the xlsx import */
+4          DATA BREASTCANCER;
+5             INFILE DATALINES DSD;
+6             INPUT id diagnosis :$1. radius_mean texture_mean perimeter_mean area_mean smoothness_mean compactness_mean concavity_mean concave_points_mean symmetry_mean fractal_dimension_mean radius_se texture_se perimeter_se area_se smoothness_se compactness_se concavity_se concave_points_se symmetry_se fractal_dimension_se radius_worst texture_worst perimeter_worst area_worst smoothness_worst compactness_worst concavity_worst concave_points_worst symmetry_worst fractal_dimension_worst;
+7             DATALINES;
+108        ;
+109        RUN;
+
+NOTE: The data set WORK.BREASTCANCER has 100 observations and 32 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110
+111        /*CODE-04 to 07*/
+112        /*For doing Logistic regression we need to transrfer the
+113        character variable to numeric binary class '0' and '1'*/
+114        DATA BREAST_CANCER1;
+115           SET BREASTCANCER;
+116           IF diagnosis = 'M' THEN diagnosis = '0';
+117           IF diagnosis = 'B' THEN diagnosis = '1';
+118        RUN;
+
+NOTE: There were 100 observations read from the data set WORK.BREASTCANCER.
+NOTE: The data set WORK.BREAST_CANCER1 has 100 observations and 32 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+119
+120
+121        DATA BREAST_CANCER2;
+122           SET BREAST_CANCER1;
+123           diagnosis_num = INPUT(diagnosis,3.);
+124           DROP diagnosis;
+125        RUN;
+
+NOTE: There were 100 observations read from the data set WORK.BREAST_CANCER1.
+NOTE: The data set WORK.BREAST_CANCER2 has 100 observations and 32 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+126
+127
+128           TITLE "FIRST 10 OBSERVATIONS FOR LEARN.BREAST_CANCER2 DATA SET";
+129        PROC PRINT DATA=BREAST_CANCER2 (OBS=10);
+130        RUN;
+
+NOTE: There were 10 observations read from the data set WORK.BREAST_CANCER2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+131
+132
+133           TITLE "VARIABLE DESCRIPTION FOR LEARN.BREAST_CANCER2 DATA SET";
+134        PROC CONTENTS DATA=BREAST_CANCER2 VARNUM;
+135        RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+136        /*Final model with 4 independent variables*/
+137        PROC LOGISTIC DATA = BREAST_CANCER2;
+138           MODEL diagnosis_num = radius_worst texture_worst smoothness_worst
+139          concave_points_worst/ SELECTION = FORWARD SLENTRY=.1 SLSTAY=.1;
+140           OUTPUT OUT = BREAST_CANCER3;
+141        RUN;
+NOTE: The data set WORK.BREAST_CANCER3 has 100 observations and 32 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
