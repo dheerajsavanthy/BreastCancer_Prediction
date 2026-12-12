@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_reduced_forward_model",
+  "source_file": "Code.sas",
+  "source_blob_sha": "ba07f12959c2ee3e0d445aa11bafd951d376846b",
+  "source_commit": "024ff18bc82d7b408c142a18ba164bc59db5b843",
+  "notes": "Recode steps plus the 7-variable SELECTION=FORWARD PROC LOGISTIC (CODE-13). Data: every 5th row of breastcancer.csv inlined in place of the xlsx import."
+}
